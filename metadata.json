@@ -1,0 +1,6 @@
+{
+  "name": "Nusantara Quest",
+  "description": "An interactive educational quiz game exploring Indonesian heritage across Food, Clothing, Instruments, and Dance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

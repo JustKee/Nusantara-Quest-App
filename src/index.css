@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0D1526;
+  --bg-surface: #142038;
+  --bg-elevated: #1A2946;
+  --accent-base: #9B2030;
+  --accent-hover: #B02638;
+  --gold-base: #D4A446;
+  --gold-bright: #EAC77A;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-indigo-deep: #0D1526;
+  --color-indigo-surface: #142038;
+  --color-indigo-elevated: #1A2946;
+  --color-indigo-border: #273A60;
+
+  --color-crimson-deep: #7A1826;
+  --color-crimson-base: #9B2030;
+  --color-crimson-bright: #C12B3E;
+
+  --color-gold-muted: #9E7B34;
+  --color-gold-base: #D4A446;
+  --color-gold-bright: #EAC77A;
+
+  --color-ivory: #F5EFE0;
+  --color-sand: #C8BEAB;
+  --color-sand-muted: #978E7D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-deep);
+    color: var(--color-ivory);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-deep);
+    transition: background-color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skin-canvas {
+  background-color: var(--bg-deep);
+}
+
+.skin-surface {
+  background-color: var(--bg-surface);
+}
+
+.skin-accent-btn {
+  background-color: var(--accent-base);
+}
+
+.skin-accent-btn:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+/* Gold shimmer strictly for Rare collectible cultural cards & items */
+@keyframes rare-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.rare-card-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(234, 199, 122, 0) 0%,
+    rgba(246, 218, 147, 0.24) 50%,
+    rgba(234, 199, 122, 0) 100%
+  );
+  pointer-events: none;
+  animation: rare-shimmer 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Wrong answer horizontal shake (compositor transform only) */
+@keyframes quiz-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-7px);
+  }
+  36% {
+    transform: translateX(6px);
+  }
+  54% {
+    transform: translateX(-5px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+.animate-quiz-shake {
+  animation: quiz-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 92vh, 0) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall var(--dur, 2.4s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rare-card-shimmer::after {
+    display: none;
+  }
+}

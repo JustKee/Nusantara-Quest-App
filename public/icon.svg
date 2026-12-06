@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#0D1526"/>
+  <rect x="34" y="34" width="444" height="444" rx="70" stroke="#D4A446" stroke-width="10"/>
+  <rect x="54" y="54" width="404" height="404" rx="54" stroke="#EAC77A" stroke-opacity="0.45" stroke-width="4"/>
+  <!-- Crimson medallion -->
+  <circle cx="256" cy="256" r="160" fill="#8B1E2B" stroke="#EAC77A" stroke-width="10"/>
+  <!-- Traditional Kawung four-petal motif -->
+  <ellipse cx="256" cy="170" rx="38" ry="62" fill="#142038" stroke="#EAC77A" stroke-width="8"/>
+  <ellipse cx="256" cy="342" rx="38" ry="62" fill="#142038" stroke="#EAC77A" stroke-width="8"/>
+  <ellipse cx="170" cy="256" rx="62" ry="38" fill="#142038" stroke="#EAC77A" stroke-width="8"/>
+  <ellipse cx="342" cy="256" rx="62" ry="38" fill="#142038" stroke="#EAC77A" stroke-width="8"/>
+  <!-- Isen-isen dots -->
+  <circle cx="256" cy="152" r="7" fill="#F6DA93"/>
+  <circle cx="256" cy="360" r="7" fill="#F6DA93"/>
+  <circle cx="152" cy="256" r="7" fill="#F6DA93"/>
+  <circle cx="360" cy="256" r="7" fill="#F6DA93"/>
+  <!-- Central gold diamond -->
+  <path d="M256 218 L294 256 L256 294 L218 256 Z" fill="#D4A446" stroke="#FFF4D6" stroke-width="6"/>
+  <circle cx="256" cy="256" r="11" fill="#0D1526"/>
+</svg>
